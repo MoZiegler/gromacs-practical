@@ -1,0 +1,1112 @@
+                  :-) GROMACS - gmx mdrun, 2026.4-Debian_1 (-:
+
+Copyright 1991-2026 The GROMACS Authors.
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+                         Current GROMACS contributors:
+       Mark Abraham           Andrey Alekseenko           Brian Andrews       
+        Paul Bauer              Cathrine Bergh              Hugh Bird         
+      Eliane Briand               Ania Brown                Yiqi Chen         
+      Mahesh Doijade            Giacomo Fiorin          Stefan Fleischmann    
+      Sergey Gorelov         Gilles Gouaillardet            Alan Gray         
+   Farzaneh Jalalypour         Petter Johansson          Carsten Kutzner      
+    Grzegorz Łazarski         Justin A. Lemkul          Magnus Lundborg      
+        Julio Maia               Pascal Merz             Vedran Miletić      
+      Dmitry Morozov           Lukas Müllender           Szilárd Páll      
+ Andrea Pasquadibisceglie     Michele Pellegrino         Nicola Piasentin     
+     Daniele Rapetti         Muhammad Umair Sadiq         Hubert Santuz       
+      Michael Shirts           Tatiana Shugaeva          Alexey Shvetsov      
+     Bálint Soproni            Philip Turner            Alessandra Villa     
+        Yang Zhang        
+
+                         Previous GROMACS contributors:
+        Emile Apol             Rossen Apostolov           James Barnett       
+      Vladimir Basov        Herman J.C. Berendsen          Par Bjelkmar       
+      Christian Blau          Viacheslav Bolnykh            Kevin Boyd        
+    Aldert van Buuren          Carlo Camilloni           Rudi van Drunen      
+      Anton Feenstra           Oliver Fleetwood            Vytas Gapsys       
+       Gaurav Garg             Gerrit Groenhof            Bert de Groot       
+      Anca Hamuraru           Vincent Hindriksen          Victor Holanda      
+     M. Eric Irrgang           Aleksei Iupinov              Joe Jordan        
+    Christoph Junghans        Prashanth Kanduri        Dimitrios Karkoulis    
+       Peter Kasson             Sebastian Kehl           Sebastian Keller     
+        Jiri Kraus               Per Larsson              Viveca Lindahl      
+      Erik Marklund           Pieter Meulenhoff           Teemu Murtola       
+       Julien Nabet              Sander Pronk             Roland Schulz       
+      Alfons Sijbers         David van der Spoel          Peter Tieleman      
+      Carsten Uphoff             Jon Vincent             Teemu Virolainen     
+    Christian Wennberg     Sebastian Wingbermühle         Maarten Wolf       
+      Artem Zhmurov       
+
+                  Coordinated by the GROMACS project leaders:
+                           Berk Hess and Erik Lindahl
+
+GROMACS:      gmx mdrun, version 2026.4-Debian_1
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /work/membrane_protein
+Process ID:   18
+Command line:
+  gmx mdrun -v -deffnm system_inflated_em
+
+GROMACS version:     2026.4-Debian_1
+Precision:           mixed
+Memory model:        64 bit
+MPI library:         thread_mpi
+MPI version:         built in
+OpenMP support:      enabled (GMX_OPENMP_MAX_THREADS = 128)
+GPU support:         disabled
+SIMD instructions:   SSE4.1
+CPU FFT library:     fftw-3.3.11-sse2-avx
+GPU FFT library:     none
+Multi-GPU FFT:       none
+RDTSCP:              enabled
+TNG support:         enabled
+Hwloc support:       hwloc-2.15.0
+Tracing support:     disabled
+Colvars support:     enabled (version 2025-10-13)
+CP2K support:        disabled
+Torch support:       disabled
+Plumed support:      enabled
+C compiler:          /usr/bin/cc GNU 16.2.0
+C compiler flags:    -fexcess-precision=fast -funroll-all-loops -msse4.1 -Wno-missing-field-initializers -O3 -DNDEBUG
+C++ compiler:        /usr/bin/c++ GNU 16.2.0
+C++ compiler flags:  -fexcess-precision=fast -funroll-all-loops -msse4.1 -Wno-missing-field-initializers -Wno-stringop-truncation -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+BLAS library:        External - detected on the system
+LAPACK library:      External - detected on the system
+
+
+Running on 1 node with total 4 cores, 8 processing units
+Hardware detected on host 5755ea7bafad:
+  CPU info:
+    Vendor: AMD
+    Brand:  AMD Ryzen 5 7520U with Radeon Graphics         
+    Family: 23   Model: 160   Stepping: 0
+    Features: aes amd apic avx avx2 clfsh cmov cx8 cx16 f16c fma htt lahf misalignsse mmx msr nonstop_tsc pclmuldq pdpe1gb popcnt pse rdrnd rdtscp sha sse2 sse3 sse4a sse4.1 sse4.2 ssse3
+  Hardware topology: Full, with devices
+    Packages, cores, and logical processors:
+    [indices refer to OS logical processors]
+      Package  0: [   0   1] [   2   3] [   4   5] [   6   7]
+    CPU limit set by OS: -1   Recommended max number of threads: 8
+    Numa nodes:
+      Node  0 (7132635136 bytes mem):   0   1   2   3   4   5   6   7
+      Latency:
+               0
+         0  1.00
+    Caches:
+      L1: 32768 bytes, linesize 64 bytes, assoc. 8, shared 2 ways
+      L2: 524288 bytes, linesize 64 bytes, assoc. 8, shared 2 ways
+      L3: 4194304 bytes, linesize 64 bytes, assoc. 16, shared 8 ways
+    PCI devices:
+      317a:00:00.0  Id: 1414:008e  Class: 0x0302  Numa: 0
+      5582:00:00.0  Id: 1af4:1043  Class: 0x0100  Numa: 0
+
+Likely fastest SIMD instructions supported by all nodes: AVX2_256
+SIMD instructions selected at compile time:              SSE4.1
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX (2015)
+https://doi.org/10.1016/j.softx.2015.06.001
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale (2015)
+https://doi.org/10.1007/978-3-319-15976-8_1
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics (2013)
+https://doi.org/10.1093/bioinformatics/btt055
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess, C. Kutzner, D. van der Spoel, E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. (2008)
+https://doi.org/10.1021/ct700301q
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark, H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. (2005)
+https://doi.org/10.1002/jcc.20291
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl, B. Hess, D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. (2001)
+https://doi.org/10.1007/s008940100045
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. (1995)
+https://doi.org/10.1016/0010-4655(95)00042-E
+-------- -------- --- Thank You --- -------- --------
+
+Input Parameters:
+   integrator                     = steep
+   tinit                          = 0
+   dt                             = 0.001
+   nsteps                         = 50000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   mass-repartition-factor        = 1
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = -1485835045
+   emtol                          = 1000
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 1000
+   nstcalcenergy                  = 100
+   nstenergy                      = 1000
+   nstxout-compressed             = 0
+   compressed-x-precision         = 1000
+   cutoff-scheme                  = Verlet
+   nstlist                        = 1
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   verlet-buffer-pressure-tolerance = 0.5
+   rlist                          = 1.2
+   coulombtype                    = Cut-off
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1.2
+   epsilon-r                      = 1
+   epsilon-rf                     = inf
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 0
+   rvdw                           = 1.2
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.12
+   fourier-nx                     = 0
+   fourier-ny                     = 0
+   fourier-nz                     = 0
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = not available
+   tcoupl                         = No
+   nsttcouple                     = -1
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = No
+   refcoord-scaling               = No
+   posres-com: not available
+   posres-comB: not available
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Conservative
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+       x:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       y:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       z:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+     density-guided-simulation:
+       active                     = false
+       group                      = protein
+       similarity-measure         = inner-product
+       atom-spreading-weight      = unity
+       force-constant             = 1e+09
+       gaussian-transform-spreading-width = 0.2
+       gaussian-transform-spreading-range-in-multiples-of-width = 4
+       reference-density-filename = reference.mrc
+       nst                        = 1
+       normalize-densities        = true
+       adaptive-force-scaling     = false
+       adaptive-force-scaling-time-constant = 4
+       shift-vector               = 
+       transformation-matrix      = 
+     qmmm-cp2k:
+       active                     = false
+       qmgroup                    = System
+       qmmethod                   = PBE
+       qmfilenames                = 
+       qmcharge                   = 0
+       qmmultiplicity             = 1
+     colvars:
+       active                     = false
+       configfile                 = 
+       seed                       = -1
+     nnpot:
+       active                     = false
+       modelfile                  = model.pt
+       input-group                = System
+       link-type                  = H
+       link-distance              = 0.1
+       pair-cutoff                = 0
+       embedding                  = mechanical
+       nnp-charge                 = 0
+       model-input1               = 
+       model-input2               = 
+       model-input3               = 
+       model-input4               = 
+       model-input5               = 
+       model-input6               = 
+       model-input7               = 
+       model-input8               = 
+       model-input9               = 
+   fast-multipole-method:
+     fmm:
+       backend                    = inactive
+       exafmm-order               = 6
+       exafmm-direct-range        = 2
+       exafmm-direct-provider     = GROMACS
+       exafmm-tree-type           = uniform
+       exafmm-tree-depth          = 0
+       exafmm-max-particles-per-cell = 0
+       fmsolvr-order              = 8
+       fmsolvr-direct-range       = 1
+       fmsolvr-direct-provider    = FMM
+       fmsolvr-dipole-compensation = true
+       fmsolvr-tree-depth         = 3
+       fmsolvr-sparse             = false
+grpopts:
+   nrdf:       19311
+   ref-t:           0
+   tau-t:           0
+annealing:          No
+annealing-npoints:           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+When checking whether update groups are usable:
+  Domain decomposition is not active, so there is no need for update groups
+  No constraints or virtual sites are in use, so it is best not to use update groups
+
+Local state does not use filler particles
+
+Using 1 MPI thread
+Using 8 OpenMP threads 
+
+System total charge: 4.000
+Potential shift: LJ r^-12: -1.122e-01 r^-6: -3.349e-01, Coulomb -8e-01
+Generated table with 1100 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1100 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1100 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+
+
+Using SIMD4xM 4x4 nonbonded short-range kernels
+
+Using a 4x4 pair-list setup:
+  updated every 1 steps, buffer 0.000 nm, rlist 1.200 nm
+
+Using full Lennard-Jones parameter combination matrix
+Removing pbc first time
+
+Pinning threads with an auto-selected logical cpu stride of 1
+
+Note that activating steepest-descent energy minimization via the integrator .mdp option and the command gmx mdrun may be available in a different form in a future version of GROMACS, e.g. gmx minimize and an .mdp option.
+Initiating Steepest Descents
+Started Steepest Descents on rank 0 Mon Dec 14 22:44:20 2026
+
+
+Steepest Descents:
+   Tolerance (Fmax)   =  1.00000e+03
+   Number of steps    =        50000
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    5.02589e+03    2.56133e+01    3.29382e+03    4.97933e+01    4.70162e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.93074e+03    2.03439e+02    2.70726e+03    1.86183e+04    2.43949e+08
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    0.00000e+00    2.43870e+08    3.71263e+06
+
+           Step           Time
+              1        1.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    5.03645e+03    2.56133e+01    3.29447e+03    4.97933e+01    4.70162e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.93061e+03    2.03439e+02    2.70726e+03    1.86183e+04    6.67093e+07
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    0.00000e+00    6.66306e+07    1.01546e+06
+
+           Step           Time
+              2        2.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    5.10662e+03    2.56133e+01    3.30873e+03    4.97933e+01    4.70162e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.93213e+03    2.03439e+02    2.70726e+03    1.86183e+04    1.90545e+07
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    0.00000e+00    1.89758e+07    2.90188e+05
+
+           Step           Time
+              3        3.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    5.40767e+03    2.56133e+01    3.37444e+03    4.97933e+01    4.70162e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.93688e+03    2.03439e+02    2.70726e+03    1.86183e+04    3.35226e+06
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    0.00000e+00    3.27397e+06    5.11872e+04
+
+           Step           Time
+              4        4.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    5.98676e+03    2.56051e+01    3.50137e+03    4.97885e+01    4.70162e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.94332e+03    2.03438e+02    2.70727e+03    1.86183e+04    8.41566e+05
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    3.24007e-07    7.63988e+05    1.29518e+04
+
+           Step           Time
+              5        5.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    6.94831e+03    2.55055e+01    3.66096e+03    4.97325e+01    4.70158e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.95549e+03    2.03433e+02    2.70728e+03    1.86174e+04    1.93744e+05
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18316e+05    2.13120e-05    1.17298e+05    3.07361e+03
+
+           Step           Time
+              6        6.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    8.12649e+03    2.48509e+01    3.87118e+03    4.93681e+01    4.70131e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.97339e+03    2.03386e+02    2.70742e+03    1.86117e+04    4.38090e+04
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18319e+05    1.02045e-03   -3.12406e+04    7.79111e+02
+
+           Step           Time
+              7        7.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    8.93223e+03    2.05744e+01    4.06169e+03    4.68848e+01    4.69941e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    5.00924e+03    2.03066e+02    2.70845e+03    1.85712e+04    4.60524e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18339e+05    5.03390e-02   -6.94805e+04    1.71344e+02
+
+           Step           Time
+              8        8.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    4.59533e+03    5.27222e+00    3.93105e+03    3.22661e+01    4.68461e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    5.03446e+03    2.00997e+02    2.71756e+03    1.82502e+04   -3.77059e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18491e+05    2.70558e+00   -8.28066e+04    1.72194e+01
+
+           Step           Time
+              9        9.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.80868e+03    3.78330e+00    4.01745e+03    2.30053e+01    4.64674e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    5.00543e+03    2.00926e+02    2.74887e+03    1.74655e+04   -4.33224e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18759e+05    1.03502e+01   -8.71602e+04   -6.65596e+01
+
+           Step           Time
+             10       10.00000
+
+           Step           Time
+             11       11.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    2.05214e+03    4.17800e+00    3.96531e+03    2.37809e+01    4.61750e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.96242e+03    2.04190e+02    2.79247e+03    1.69729e+04   -5.26443e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18811e+05    1.39651e+01   -8.84664e+04   -5.60177e+01
+
+           Step           Time
+             12       12.00000
+
+           Step           Time
+             13       13.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.09770e+03    4.71742e+00    4.08165e+03    2.08479e+01    4.59959e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.93332e+03    2.03697e+02    2.82618e+03    1.66034e+04   -5.25218e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.18948e+05    1.77525e+01   -8.98108e+04   -6.21559e+01
+
+           Step           Time
+             14       14.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    2.14822e+03    6.85391e+01    4.27049e+03    3.86258e+01    4.54979e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.83982e+03    2.09884e+02    2.94168e+03    1.56664e+04   -5.54818e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19193e+05    2.88982e+01   -8.99791e+04   -7.46578e+01
+
+           Step           Time
+             15       15.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.71492e+03    2.23605e+02    4.40092e+03    4.30339e+01    4.53439e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.81031e+03    2.03815e+02    2.99418e+03    1.53187e+04   -5.52733e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19357e+05    4.52710e+01   -9.05954e+04   -6.50743e+01
+
+           Step           Time
+             16       16.00000
+
+           Step           Time
+             17       17.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06518e+03    1.30413e+02    4.40863e+03    4.53836e+01    4.52693e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.79092e+03    2.08456e+02    3.01691e+03    1.51970e+04   -5.57292e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19388e+05    3.70738e+01   -9.15342e+04   -6.93212e+01
+
+           Step           Time
+             18       18.00000
+
+           Step           Time
+             19       19.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.05220e+03    2.38430e+01    4.43970e+03    2.27597e+01    4.51981e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.77780e+03    2.05123e+02    3.03979e+03    1.50682e+04   -5.58758e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19431e+05    2.61434e+01   -9.18428e+04   -6.42957e+01
+
+           Step           Time
+             20       20.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.05690e+03    2.03990e+02    4.54683e+03    4.99528e+01    4.50281e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.73887e+03    2.07060e+02    3.10409e+03    1.47378e+04   -5.61939e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19586e+05    4.54458e+01   -9.20117e+04   -6.75627e+01
+
+           Step           Time
+             21       21.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.05716e+03    6.21798e+01    4.58292e+03    2.72630e+01    4.49593e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.72572e+03    2.03815e+02    3.12827e+03    1.46119e+04   -5.63569e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19609e+05    2.92837e+01   -9.23202e+04   -6.26363e+01
+
+           Step           Time
+             22       22.00000
+
+           Step           Time
+             23       23.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.05697e+03    2.86238e+01    4.62339e+03    2.53439e+01    4.48999e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.71125e+03    2.04626e+02    3.15321e+03    1.45009e+04   -5.64394e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19674e+05    2.96177e+01   -9.24941e+04   -6.36063e+01
+
+           Step           Time
+             24       24.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06024e+03    1.14753e+02    4.69673e+03    3.53020e+01    4.47853e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.68629e+03    2.02896e+02    3.19931e+03    1.42836e+04   -5.66396e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19747e+05    3.30307e+01   -9.26199e+04   -6.14758e+01
+
+           Step           Time
+             25       25.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06016e+03    7.62365e+01    4.73931e+03    3.09771e+01    4.47301e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.67181e+03    2.04122e+02    3.22605e+03    1.41805e+04   -5.66980e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19820e+05    3.49685e+01   -9.27927e+04   -6.26053e+01
+
+           Step           Time
+             26       26.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06261e+03    2.18038e+02    4.80198e+03    4.90294e+01    4.46346e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.65112e+03    2.02178e+02    3.26607e+03    1.40003e+04   -5.68548e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19870e+05    4.04974e+01   -9.28001e+04   -6.01107e+01
+
+           Step           Time
+             27       27.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06255e+03    1.79594e+02    4.84555e+03    4.45978e+01    4.45848e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.63678e+03    2.04078e+02    3.29389e+03    1.39076e+04   -5.68873e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19953e+05    4.52214e+01   -9.29636e+04   -6.17730e+01
+
+           Step           Time
+             28       28.00000
+
+           Step           Time
+             29       29.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06344e+03    1.80141e+01    4.87383e+03    2.32502e+01    4.45389e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.62749e+03    2.01746e+02    3.31185e+03    1.38256e+04   -5.69648e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.19968e+05    2.67822e+01   -9.32390e+04   -5.83015e+01
+
+           Step           Time
+             30       30.00000
+
+           Step           Time
+             31       31.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06442e+03    4.06009e+01    4.93269e+03    2.66831e+01    4.44642e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.60857e+03    2.02204e+02    3.34904e+03    1.36882e+04   -5.70258e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20049e+05    3.14339e+01   -9.33617e+04   -5.88125e+01
+
+           Step           Time
+             32       32.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06515e+03    3.25154e+01    4.97276e+03    2.52783e+01    4.44083e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.59568e+03    2.00860e+02    3.37503e+03    1.35851e+04   -5.71038e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20084e+05    2.78441e+01   -9.34736e+04   -5.68646e+01
+
+           Step           Time
+             33       33.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06593e+03    8.08186e+01    5.02906e+03    3.14340e+01    4.43415e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.57781e+03    2.01753e+02    3.41141e+03    1.34628e+04   -5.71441e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20166e+05    3.56986e+01   -9.35498e+04   -5.76803e+01
+
+           Step           Time
+             34       34.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06653e+03    6.97517e+01    5.06839e+03    3.00639e+01    4.42867e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.56529e+03    2.00005e+02    3.43721e+03    1.33622e+04   -5.72221e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20194e+05    3.03352e+01   -9.36579e+04   -5.51087e+01
+
+           Step           Time
+             35       35.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06712e+03    1.52961e+02    5.11975e+03    4.11027e+01    4.42301e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.54907e+03    2.01563e+02    3.47089e+03    1.32598e+04   -5.72365e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20277e+05    4.26410e+01   -9.36723e+04   -5.66461e+01
+
+           Step           Time
+             36       36.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06763e+03    1.53616e+02    5.15892e+03    4.05828e+01    4.41745e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.53667e+03    1.99282e+02    3.49695e+03    1.31583e+04   -5.73205e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20296e+05    3.62930e+01   -9.37623e+04   -5.33766e+01
+
+           Step           Time
+             37       37.00000
+
+           Step           Time
+             38       38.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06787e+03    8.82499e+00    5.18238e+03    2.20252e+01    4.41492e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.52920e+03    1.99650e+02    3.51225e+03    1.31163e+04   -5.73204e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20339e+05    2.80979e+01   -9.39899e+04   -5.31785e+01
+
+           Step           Time
+             39       39.00000
+
+           Step           Time
+             40       40.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06871e+03    5.58717e+01    5.26121e+03    3.05488e+01    4.40521e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.50471e+03    1.98564e+02    3.56373e+03    1.29429e+04   -5.73874e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20421e+05    2.91899e+01   -9.40988e+04   -5.16321e+01
+
+           Step           Time
+             41       41.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06897e+03    2.44385e+01    5.29105e+03    2.32291e+01    4.40204e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.49522e+03    1.98926e+02    3.58404e+03    1.28873e+04   -5.73980e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20468e+05    3.02336e+01   -9.42024e+04   -5.16282e+01
+
+           Step           Time
+             42       42.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06944e+03    8.68776e+01    5.34536e+03    3.39906e+01    4.39525e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.47812e+03    1.97782e+02    3.62030e+03    1.27674e+04   -5.74520e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20517e+05    3.13336e+01   -9.42366e+04   -4.98870e+01
+
+           Step           Time
+             43       43.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06968e+03    5.79298e+01    5.37699e+03    2.71816e+01    4.39203e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.46803e+03    1.98488e+02    3.64195e+03    1.27125e+04   -5.74510e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20571e+05    3.38041e+01   -9.43377e+04   -5.02162e+01
+
+           Step           Time
+             44       44.00000
+
+           Step           Time
+             45       45.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.06984e+03    9.40044e+00    5.40010e+03    2.25125e+01    4.38895e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.46062e+03    1.97379e+02    3.65741e+03    1.26602e+04   -5.74800e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20588e+05    2.68432e+01   -9.44430e+04   -4.85582e+01
+
+           Step           Time
+             46       46.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07036e+03    8.77707e+01    5.47799e+03    3.12753e+01    4.38038e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.43616e+03    1.97843e+02    3.70996e+03    1.25128e+04   -5.74962e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20690e+05    3.65744e+01   -9.44989e+04   -4.87038e+01
+
+           Step           Time
+             47       47.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07050e+03    2.44766e+01    5.50205e+03    2.43221e+01    4.37715e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.42838e+03    1.96359e+02    3.72643e+03    1.24579e+04   -5.75353e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20705e+05    2.77053e+01   -9.46227e+04   -4.63935e+01
+
+           Step           Time
+             48       48.00000
+
+           Step           Time
+             49       49.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07067e+03    1.48147e+01    5.53002e+03    2.26795e+01    4.37410e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.41933e+03    1.96631e+02    3.74549e+03    1.24083e+04   -5.75337e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20746e+05    2.89974e+01   -9.46879e+04   -4.64396e+01
+
+           Step           Time
+             50       50.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07092e+03    4.31127e+01    5.57418e+03    2.71628e+01    4.36875e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.40508e+03    1.95644e+02    3.77575e+03    1.23180e+04   -5.75668e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20787e+05    2.88196e+01   -9.47365e+04   -4.48476e+01
+
+           Step           Time
+             51       51.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07106e+03    3.38466e+01    5.60276e+03    2.48496e+01    4.36577e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.39576e+03    1.96142e+02    3.79544e+03    1.22704e+04   -5.75601e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20833e+05    3.11742e+01   -9.48015e+04   -4.51080e+01
+
+           Step           Time
+             52       52.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07124e+03    8.03231e+01    5.64121e+03    3.23490e+01    4.36096e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.38322e+03    1.95006e+02    3.82193e+03    1.21901e+04   -5.75943e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20863e+05    3.12348e+01   -9.48151e+04   -4.34062e+01
+
+           Step           Time
+             53       53.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07138e+03    7.47184e+01    5.66978e+03    3.00376e+01    4.35814e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.37380e+03    1.95862e+02    3.84179e+03    1.21464e+04   -5.75797e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20914e+05    3.53344e+01   -9.48746e+04   -4.40304e+01
+
+           Step           Time
+             54       54.00000
+
+           Step           Time
+             55       55.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07143e+03    6.74913e+00    5.68721e+03    2.19708e+01    4.35576e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.36801e+03    1.94677e+02    3.85370e+03    1.21085e+04   -5.76024e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.20924e+05    2.68643e+01   -9.49895e+04   -4.22792e+01
+
+           Step           Time
+             56       56.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07180e+03    1.07554e+02    5.77407e+03    3.44047e+01    4.34625e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.33981e+03    1.95103e+02    3.91328e+03    1.19571e+04   -5.75958e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21036e+05    3.82431e+01   -9.50184e+04   -4.25078e+01
+
+           Step           Time
+             57       57.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07185e+03    1.93424e+01    5.79213e+03    2.34648e+01    4.34375e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.33368e+03    1.93557e+02    3.92598e+03    1.19169e+04   -5.76311e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21044e+05    2.75907e+01   -9.51587e+04   -4.00543e+01
+
+           Step           Time
+             58       58.00000
+
+           Step           Time
+             59       59.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07196e+03    2.07297e+01    5.81887e+03    2.36047e+01    4.34082e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.32460e+03    1.93846e+02    3.94449e+03    1.18735e+04   -5.76225e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21083e+05    2.96503e+01   -9.52036e+04   -4.01640e+01
+
+           Step           Time
+             60       60.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07205e+03    3.67202e+01    5.84886e+03    2.61265e+01    4.33706e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.31437e+03    1.92939e+02    3.96541e+03    1.18147e+04   -5.76446e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21109e+05    2.85779e+01   -9.52365e+04   -3.87204e+01
+
+           Step           Time
+             61       61.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07218e+03    4.35152e+01    5.87498e+03    2.64394e+01    4.33431e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.30539e+03    1.93487e+02    3.98361e+03    1.17750e+04   -5.76316e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21151e+05    3.21062e+01   -9.52734e+04   -3.91571e+01
+
+           Step           Time
+             62       62.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07227e+03    7.26021e+01    5.90294e+03    3.12028e+01    4.33065e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.29573e+03    1.92398e+02    4.00312e+03    1.17182e+04   -5.76577e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21170e+05    3.08980e+01   -9.52859e+04   -3.74852e+01
+
+           Step           Time
+             63       63.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07237e+03    9.05642e+01    5.92832e+03    3.27598e+01    4.32812e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.28689e+03    1.93333e+02    4.02089e+03    1.16832e+04   -5.76379e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21217e+05    3.67773e+01   -9.53072e+04   -3.83754e+01
+
+           Step           Time
+             64       64.00000
+
+           Step           Time
+             65       65.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07241e+03    4.72271e+00    5.94151e+03    2.16022e+01    4.32619e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.28224e+03    1.92099e+02    4.02995e+03    1.16548e+04   -5.76579e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21222e+05    2.69042e+01   -9.54355e+04   -3.65624e+01
+
+           Step           Time
+             66       66.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07264e+03    1.23541e+02    6.04537e+03    3.67820e+01    4.31443e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.24675e+03    1.92330e+02    4.10133e+03    1.14845e+04   -5.76353e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21354e+05    3.94435e+01   -9.54601e+04   -3.67172e+01
+
+           Step           Time
+             67       67.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07275e+03    1.39111e+01    6.05863e+03    2.26456e+01    4.31243e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.24189e+03    1.90793e+02    4.11083e+03    1.14549e+04   -5.76707e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21356e+05    2.74898e+01   -9.56172e+04   -3.41569e+01
+
+           Step           Time
+             68       68.00000
+
+           Step           Time
+             69       69.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07295e+03    2.64408e+01    6.08436e+03    2.45354e+01    4.30946e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.23249e+03    1.91066e+02    4.12871e+03    1.14158e+04   -5.76604e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21394e+05    3.02231e+01   -9.56445e+04   -3.42740e+01
+
+           Step           Time
+             70       70.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07304e+03    2.91296e+01    6.10491e+03    2.49555e+01    4.30665e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.22489e+03    1.90245e+02    4.14307e+03    1.13762e+04   -5.76784e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21410e+05    2.82745e+01   -9.56760e+04   -3.29895e+01
+
+           Step           Time
+             71       71.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07318e+03    5.11952e+01    6.12838e+03    2.79073e+01    4.30402e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.21615e+03    1.90801e+02    4.15940e+03    1.13432e+04   -5.76637e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21448e+05    3.27738e+01   -9.56878e+04   -3.35563e+01
+
+           Step           Time
+             72       72.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07324e+03    6.15110e+01    6.14854e+03    2.95915e+01    4.30111e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.20859e+03    1.89789e+02    4.17344e+03    1.13024e+04   -5.76858e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21459e+05    3.03465e+01   -9.57092e+04   -3.19459e+01
+
+           Step           Time
+             73       73.00000
+
+           Step           Time
+             74       74.00000
+
+   Energies (kJ/mol)
+           Bond        G96Bond          Angle       G96Angle    Proper Dih.
+    1.07330e+03    3.99300e+00    6.15949e+03    2.13134e+01    4.29988e+03
+ Ryckaert-Bell.  Improper Dih.          LJ-14     Coulomb-14        LJ (SR)
+    4.20442e+03    1.89851e+02    4.18099e+03    1.12887e+04   -5.76783e+03
+   Coulomb (SR) Position Rest.      Potential Pressure (bar)
+   -1.21480e+05    2.75169e+01   -9.57984e+04   -3.19361e+01
+
+
+Steepest Descents converged to Fmax < 1000 in 75 steps
+Potential Energy  = -9.5798438e+04
+Maximum force     =  8.5422400e+02 on atom 78
+Norm of force     =  6.5795462e+01
+Finished mdrun on rank 0 Mon Dec 14 22:44:47 2026
+

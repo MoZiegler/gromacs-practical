@@ -1,0 +1,6 @@
+services:
+  gromacs:
+    build: .
+    image: gromacs-practical:2026.4
+    volumes:
+      - .:/work
